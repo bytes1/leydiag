@@ -14,6 +14,7 @@
 </p>
 
 <p>
+  <a href="https://youtu.be/Rz_zNUGOA40"><strong>Watch the demo</strong></a> &nbsp;·&nbsp;
   <a href="#see-it-in-action">See it in action</a> &nbsp;·&nbsp;
   <a href="#capabilities-and-coverage">Capabilities</a> &nbsp;·&nbsp;
   <a href="#how-it-works">Architecture</a> &nbsp;·&nbsp;
