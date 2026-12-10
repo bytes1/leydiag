@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131f2b">
+  <title>LeyDiag BS6 | Truck diagnostics</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#fault-check">Skip to fault check</a>
+  <header class="site-header">
+    <div class="shell header-content">
+      <a class="brand" href="/" aria-label="LeyDiag BS6 home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>LeyDiag <span class="brand-model">BS6</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#fault-check">Fault check</a>
+        <a href="#recent-checks">Recent checks</a>
+        <a href="#help">Help</a>
+      </nav>
+      <div id="server-status" class="server-status" data-state="checking" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="server-label">Checking connection</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span>Ashok Leyland BS6 diagnostics</p>
+        <h1 id="hero-title">What’s your truck<br>telling you?</h1>
+        <p>Enter a dashboard warning, a fault code, or what you noticed to find out what to check next.</p>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel input-panel" id="fault-check" aria-labelledby="form-title" tabindex="-1">
+        <div class="panel-heading">
+          <span class="panel-icon form-icon" aria-hidden="true"><i></i></span>
+          <div>
+            <h2 id="form-title">Check a fault</h2>
+            <p>Add a fault code or describe what happened.</p>
+          </div>
+        </div>
+
+        <form id="fault-form">
+          <div class="field-row">
+            <div class="field">
+              <label for="vehicle">Truck model <span>optional</span></label>
+              <input id="vehicle" name="vehicle" list="vehicle-models" maxlength="60" autocomplete="off" placeholder="e.g. Bada Dost">
+              <datalist id="vehicle-models">
+                <option value="Bada Dost"></option>
+                <option value="Dost"></option>
+                <option value="Partner"></option>
+                <option value="Boss"></option>
+                <option value="Ecomet"></option>
+                <option value="i-Gen6"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="fault-code">Fault code <span>if known</span></label>
+              <input id="fault-code" name="fault-code" maxlength="40" autocomplete="off" spellcheck="false" placeholder="e.g. P2463 or SPN 1569">
+            </div>
+          </div>
+
+          <div class="field symptom-field">
+            <label for="description">What did you notice?</label>
+            <textarea id="description" name="description" maxlength="840" rows="3" aria-describedby="description-hint" placeholder="Example: The warning light started flashing and the truck lost power."></textarea>
+            <div class="field-meta">
+              <span id="description-hint">Include the warning colour or when it happens.</span>
+              <span id="character-count" aria-hidden="true">0 / 840</span>
+            </div>
+          </div>
+
+          <div class="examples">
+            <p>Common symptoms</p>
+            <div class="example-list">
+              <button type="button" data-example="The DPF warning light is flashing. Parked regeneration won’t start.">DPF light</button>
+              <button type="button" data-example="An AdBlue warning is showing on the dashboard.">AdBlue</button>
+              <button type="button" data-example="The truck is losing power while driving.">Power loss</button>
+              <button type="button" data-example="The engine temperature gauge is in the red.">Overheating</button>
+              <button type="button" data-example="A red oil pressure warning is showing while the engine is running.">Oil pressure</button>
+              <button type="button" data-example="The scanner can’t connect to the engine computer.">Scanner issue</button>
+            </div>
+            <span id="example-feedback" class="sr-only" role="status"></span>
+          </div>
+
+          <div class="form-actions">
+            <label class="save-choice"><input id="save-check" type="checkbox" checked> Save to recent checks</label>
+            <div class="form-buttons">
+              <button class="quiet-button" id="clear-form" type="reset">Clear</button>
+              <button class="primary-button" id="submit-button" type="submit">
+                <span class="search-icon" aria-hidden="true"></span>
+                <span id="submit-label">Check fault</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel results-panel" id="results" aria-labelledby="results-title">
+        <div class="panel-heading">
+          <span class="panel-icon report-icon" aria-hidden="true"><i></i></span>
+          <div>
+            <h2 id="results-title">Diagnostic report</h2>
+            <p>Likely system, urgency, and next steps</p>
+          </div>
+        </div>
+        <div id="result-content" class="result-content" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
+        <div id="report-actions" class="report-actions" hidden>
+          <button id="copy-report" class="secondary-button" type="button">Copy summary</button>
+          <button id="download-report" class="secondary-button" type="button">Download report</button>
+        </div>
+        <p id="report-feedback" class="feedback" role="status"></p>
+      </section>
+    </div>
+
+    <div class="support-grid">
+      <section class="panel history-panel" id="recent-checks" aria-labelledby="history-title" tabindex="-1">
+        <div class="panel-heading">
+          <span class="panel-icon history-icon" aria-hidden="true"><i></i></span>
+          <div>
+            <h2 id="history-title">Recent checks</h2>
+            <p>Up to 10 reports saved in this browser.</p>
+          </div>
+        </div>
+        <div id="history-content"></div>
+        <p id="history-feedback" class="feedback" role="status"></p>
+      </section>
+
+      <section class="panel help-panel" id="help" aria-labelledby="help-title" tabindex="-1">
+        <div class="panel-heading">
+          <span class="panel-icon help-icon" aria-hidden="true">?</span>
+          <div>
+            <h2 id="help-title">Using LeyDiag</h2>
+            <p>What to enter and how to read the report.</p>
+          </div>
+        </div>
+        <details>
+          <summary>What if I don’t have a fault code?</summary>
+          <p>Describe what you saw, heard, or felt. Include the dashboard light, when it appeared, and whether the truck lost power. The fault code and truck model are optional.</p>
+        </details>
+        <details>
+          <summary>What does the urgency mean?</summary>
+          <p>The urgency shows how quickly the model suggests acting. Follow the driving guidance in the report and share the suggested checks with a qualified technician.</p>
+        </details>
+        <details>
+          <summary>What if the local model is offline?</summary>
+          <p>Start your <code>llama-server</code> in WSL on port <code>8081</code>. The indicator at the top updates when the model is ready.</p>
+        </details>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <span class="info-icon" aria-hidden="true">i</span>
+      <p>LeyDiag provides preliminary guidance. Have a qualified technician confirm the fault and any repair.</p>
+    </footer>
+  </main>
+
+  <template id="empty-result">
+    <div class="empty-state">
+      <span class="result-visual" aria-hidden="true"><i></i><i></i><i></i><span></span></span>
+      <h3>Ready to check a fault</h3>
+      <p>Fill in a fault code or symptom, then choose <strong>Check fault</strong> to see your report.</p>
+    </div>
+  </template>
+</body>
+</html>
